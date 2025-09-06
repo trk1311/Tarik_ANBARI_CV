@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Tarik Anbari - Analyste Cybersécurité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            color: #a8c8ff;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 1.4em;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+        
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .profile-text {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        
+        .experience-item, .education-item {
+            background: white;
+            border: 1px solid #e8ecff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .experience-item:hover, .education-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .job-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .job-period {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .company {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .job-description {
+            list-style: none;
+        }
+        
+        .job-description li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .job-description li::before {
+            content: '▶';
+            color: #667eea;
+            position: absolute;
+            left: 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e8ecff;
+        }
+        
+        .skill-category h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .skill-list li::before {
+            content: '✓';
+            color: #4CAF50;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .certifications {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #ffeb99;
+        }
+        
+        .cert-category {
+            margin-bottom: 25px;
+        }
+        
+        .cert-category h4 {
+            color: #cc8800;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cert-category h4::before {
+            content: '🏆';
+            font-size: 1.2em;
+        }
+        
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .cert-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffeb99;
+            font-size: 0.95em;
+        }
+        
+        .languages {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .language-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .projects {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d4f1d4 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #a8e6a8;
+        }
+        
+        .projects ul {
+            list-style: none;
+        }
+        
+        .projects li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #2d5a2d;
+        }
+        
+        .projects li::before {
+            content: '🚀';
+            position: absolute;
+            left: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .experience-item:hover, .education-item:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>TARIK ANBARI</h1>
+                <div class="subtitle">Analyste Cybersécurité</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <span>4 lotissement riad essalam, Mohammedia</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <span>06.48.55.44.39</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">✉️</div>
+                        <span>tarikanbari@yahoo.fr</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">🔗</div>
+                        <span>www.linkedin.com/in/tarik-anbari-970682297</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">🎯</div>
+                    <h2>PROFIL PROFESSIONNEL</h2>
+                </div>
+                <div class="profile-text">
+                    <strong>Professionnel expérimenté en gestion des systèmes numériques et cybersécurité</strong> avec plus de 10 ans d'expérience dans la supervision d'infrastructures IT, la gestion de serveurs et la coordination de projets numériques. <strong>Analyste cybersécurité en formation</strong> (diplôme décembre 2025) avec 13 certifications spécialisées couvrant l'analyse forensique, la threat intelligence, et la réponse aux incidents. Expertise reconnue en tant que référent numérique régional et gestionnaire de systèmes critiques. <strong>Prêt à intégrer une équipe SOC</strong> pour mettre à profit mes compétences techniques avancées dans la protection des systèmes d'information.
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">💼</div>
+                    <h2>EXPÉRIENCE PROFESSIONNELLE</h2>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-title">Chef d'Établissement & Responsable Sécurité IT</div>
+                    <div class="job-period">Sept. 2023 - Août 2025</div>
+                    <div class="company">Lycée Saint-Exupéry, Mantes-la-Jolie</div>
+                    <ul class="job-description">
+                        <li><strong>Supervision de l'infrastructure numérique</strong> de l'établissement (4000+ utilisateurs)</li>
+                        <li><strong>Gestion de la sécurité des systèmes d'information</strong> éducatifs et administratifs</li>
+                        <li><strong>Administration serveur</strong> et maintenance des systèmes critiques</li>
+                        <li><strong>Pilotage de la commission numérique</strong> et définition des politiques de sécurité</li>
+                        <li><strong>Gestion des incidents IT</strong> et résolution des problèmes de sécurité</li>
+                        <li><strong>Formation et sensibilisation</strong> du personnel aux bonnes pratiques numériques</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">Référent Numérique Régional & Professeur Technique</div>
+                    <div class="job-period">Sept. 2019 - Août 2023</div>
+                    <div class="company">Lycée Antoine Lavoisier, Porcheville</div>
+                    <ul class="job-description">
+                        <li><strong>Coordination numérique pour la région Île-de-France</strong> (50+ établissements)</li>
+                        <li><strong>Audit et surveillance des systèmes numériques</strong> éducatifs</li>
+                        <li><strong>Gestion des accès utilisateurs</strong> et contrôle des privilèges</li>
+                        <li><strong>Supervision réseau</strong> et monitoring des performances système</li>
+                        <li><strong>Formation technique</strong> en électrotechnique et systèmes automatisés</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-title">Agent de Vérification Technique</div>
+                    <div class="job-period">Sept. 2013 - Sept. 2014</div>
+                    <div class="company">SYSTRA (Ingénierie Transport)</div>
+                    <ul class="job-description">
+                        <li><strong>Contrôle qualité</strong> des systèmes techniques et électroniques</li>
+                        <li><strong>Audit de conformité</strong> et vérification des standards de sécurité</li>
+                        <li><strong>Analyse des risques</strong> sur les infrastructures critiques</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">🎓</div>
+                    <h2>FORMATION</h2>
+                </div>
+                
+                <div class="education-item">
+                    <div class="job-title">Analyste Cybersécurité</div>
+                    <div class="job-period">Décembre 2025</div>
+                    <div class="company">DataScientest.com - Formation complète en cybersécurité</div>
+                    <div style="margin-top: 10px; color: #666;">Spécialisations : SOC, Forensique, Threat Intelligence, Réponse aux incidents</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-title">Master Métiers de l'Enseignement et de la Formation</div>
+                    <div class="job-period">2016</div>
+                    <div class="company">Université Paris Est</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="job-title">Licence Professionnelle Électricité et Électronique</div>
+                    <div class="job-period">2014</div>
+                    <div class="company">Université de Cergy-Pontoise - Mention Assez Bien</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">🏆</div>
+                    <h2>CERTIFICATIONS CYBERSÉCURITÉ</h2>
+                </div>
+                <div class="certifications">
+                    <div style="text-align: center; margin-bottom: 20px; font-weight: bold; color: #cc8800;">DataScientest.com | Septembre 2025</div>
+                    
+                    <div class="cert-category">
+                        <h4>Analyse Forensique & Investigation</h4>
+                        <div class="cert-list">
+                            <div class="cert-item">Forensique Mémoire</div>
+                            <div class="cert-item">Forensique Réseau</div>
+                            <div class="cert-item">Journaux d'évènements Windows</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">
+                        <h4>Threat Intelligence & Detection</h4>
+                        <div class="cert-list">
+                            <div class="cert-item">Cyber Threat Intelligence</div>
+                            <div class="cert-item">Règles de détection</div>
+                            <div class="cert-item">APT et MITRE ATT&CK</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">
+                        <h4>SOC & Réponse aux Incidents</h4>
+                        <div class="cert-list">
+                            <div class="cert-item">Architecture et organisation d'un SOC</div>
+                            <div class="cert-item">Réponse aux incidents</div>
+                            <div class="cert-item">Atomic Red Team</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">
+                        <h4>Tests d'Intrusion & Sécurité</h4>
+                        <div class="cert-list">
+                            <div class="cert-item">Ethical Hacking - Examen</div>
+                            <div class="cert-item">Évaluation Stormshield - CSNA</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">
+                        <h4>Fondamentaux & Conformité</h4>
+                        <div class="cert-list">
+                            <div class="cert-item">Fondamentaux Réseau</div>
+                            <div class="cert-item">Cybersécurité et Guide Juridique</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">🛠️</div>
+                    <h2>COMPÉTENCES TECHNIQUES</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Cybersécurité & Analyse Forensique</h4>
+                        <ul class="skill-list">
+                            <li>Analyse forensique : Mémoire, réseau, systèmes Windows</li>
+                            <li>Threat Intelligence : Identification et analyse des menaces (MITRE ATT&CK)</li>
+                            <li>Réponse aux incidents : Investigation, containment, recovery</li>
+                            <li>Détection de menaces : Création et optimisation de règles</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>SOC & Monitoring</h4>
+                        <ul class="skill-list">
+                            <li>Architecture SOC : Design et organisation des centres opérationnels</li>
+                            <li>SIEM/SOAR : Analyse des logs et corrélation d'événements</li>
+                            <li>Atomic Red Team : Simulation d'attaques et validation des défenses</li>
+                            <li>Journaux Windows : Analyse avancée des événements système</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Tests d'Intrusion & Ethical Hacking</h4>
+                        <ul class="skill-list">
+                            <li>Pentesting : Méthodologies et outils d'évaluation de sécurité</li>
+                            <li>Stormshield CSNA : Solutions de sécurité réseau</li>
+                            <li>Vulnerability Assessment : Identification et évaluation des vulnérabilités</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Administration Système & Réseau</h4>
+                        <ul class="skill-list">
+                            <li>Gestion serveurs Windows/Linux</li>
+                            <li>Supervision d'infrastructure et monitoring</li>
+                            <li>Gestion des accès et contrôle d'identité</li>
+                            <li>Fondamentaux réseau : TCP/IP, protocoles, architectures</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">🌍</div>
+                    <h2>LANGUES</h2>
+                </div>
+                <div class="languages">
+                    <div class="language-item">Français (Langue maternelle)</div>
+                    <div class="language-item">Anglais (Intermédiaire)</div>
+                    <div class="language-item">Arabe (Courant)</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">📋</div>
+                    <h2>PROJETS & RÉALISATIONS</h2>
+                </div>
+                <div class="projects">
+                    <ul>
+                        <li><strong>Migration sécurisée</strong> de l'infrastructure IT de 3 établissements scolaires</li>
+                        <li><strong>Mise en place</strong> de politiques de sécurité pour 4000+ utilisateurs</li>
+                        <li><strong>Formation</strong> de 50+ professionnels aux outils numériques et à la cybersécurité</li>
+                        <li><strong>Coordination régionale</strong> de projets numériques multi-sites</li>
+                        <li><strong>Résolution</strong> de 95% des incidents IT critiques en moins de 24h</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">
+                    <div class="section-icon">💡</div>
+                    <h2>EXPERTISE & VALEUR AJOUTÉE</h2>
+                </div>
+                <div class="profile-text">
+                    Fort de mon expérience en supervision d'infrastructures critiques et de mes 13 certifications spécialisées en cybersécurité obtenues en 2025, je maîtrise l'ensemble de la chaîne de sécurité : de la détection des menaces à la réponse aux incidents, en passant par l'analyse forensique et la threat intelligence. Mon background technique solide combiné à mon expérience managériale me permet d'apporter une vision 360° de la cybersécurité, alliant expertise technique pointue et capacité à communiquer efficacement avec les équipes et la direction.
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
